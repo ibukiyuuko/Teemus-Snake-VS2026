@@ -2,7 +2,6 @@
 #include "RenderManager.h"
 #include "ResourceManager.h"
 #include "Game.h"
-#include "Sprite.h"
 #include "Transform.h"
 #include "Image.h"
 #include "Window.h"
@@ -76,11 +75,6 @@ struct RenderImpl
 
 };
 
-void RenderManager::Render(const Sprite& sprite, const Transform& trans)
-{
-	spriteEntries.push_back({ sprite, trans });
-}
-
 void RenderManager::Render(const Rectangle& rect, const Color& color, const Transform& trans)
 {
 	rectEntries.push_back({ rect, color, trans });
@@ -88,7 +82,6 @@ void RenderManager::Render(const Rectangle& rect, const Color& color, const Tran
 
 void RenderManager::Clear()
 {
-	spriteEntries.clear();
 	rectEntries.clear();
 }
 
@@ -175,29 +168,6 @@ int main()
 
 		SDL_SetRenderDrawColor(renderer.GetPointer(),0,0,0,0); //TODO: use struct for the colors
 		SDL_RenderClear(renderer.GetPointer());
-		for (auto &&entry : renderManager.spriteEntries) //TODO: use for each
-		{
-			if (entry.sprite.image != nullptr)
-			{
-				//TO DO: make new function for static_cast
-				//TODO: check if the calls can be minimized: entry.sprite.source.x
-				SDL_Rect src{ entry.sprite.source.x, entry.sprite.source.y, entry.sprite.source.w, entry.sprite.source.h };
-				SDL_Rect dst{ static_cast<int>(entry.trans.position.x),
-							  static_cast<int>(entry.trans.position.y),
-							  static_cast<int>(entry.sprite.image->width),
-							  static_cast<int>(entry.sprite.image->height) };
-				SDL_RenderCopy(renderer.GetPointer(), resourceImpl.GetTexture(entry.sprite.image->id), &src, &dst);
-			}
-			else
-			{
-				SDL_SetRenderDrawColor(renderer.GetPointer(), entry.sprite.color.r, entry.sprite.color.g, entry.sprite.color.b, entry.sprite.color.a);
-				SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
-							   static_cast<int>(entry.trans.position.y),
-							   entry.sprite.source.w,
-							   entry.sprite.source.h };
-				SDL_RenderDrawRect(renderer.GetPointer(), &rect);
-			}
-		}
 		for (auto&& entry : renderManager.rectEntries)
 		{
 			SDL_SetRenderDrawColor(renderer.GetPointer(), entry.color.r, entry.color.g, entry.color.b, entry.color.a);
