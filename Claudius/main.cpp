@@ -137,14 +137,18 @@ KeyCode TranslateKeyCode(SDL_Keycode code)
 int main()
 {
 	SDLsystem sdlWindow{};
-	Window window{"snake", 500, 500};
+
+	const int WINDOW_WIDTH = 1250;
+	const int WINDOW_HEIGHT = 700;
+
+	Window window{"snake", WINDOW_WIDTH, WINDOW_HEIGHT };
 	/*try {
 	}
 	catch (std::runtime_error(SDL_GetError())) {
 
 	}*/
 
-	auto renderer = SDLrenderer{window};
+	auto renderer = SDLrenderer{window}; //TODO: fix variables names
 	bool running = true;
 	
 	RenderManager renderManager;
@@ -152,12 +156,6 @@ int main()
 	ResourceManager resourceManager(resourceImpl);
 	Game game(resourceManager);
 
-	int width = 500; //TODO: const
-	int height = 500; //TODO: const
-	std::string title = "";
-	game.Enter(width, height, title);
-
-	
 	float dt = 1.0f / 60.0f; //TODO: magic numbers 60 name as FPS
 	while (running)
 	{

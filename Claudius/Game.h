@@ -27,7 +27,6 @@ public:
 
 	Game(ResourceManager& resourceManager);
 	~Game();
-	bool Enter(int& width, int& height, std::string& title);
 	void Update(double dt);
 	void Render(RenderManager& rendererManager);
 	void OnKeyDown(KeyCode key);

@@ -15,14 +15,6 @@ Game::~Game()
 {
 }
 
-bool Game::Enter(int& width, int& height, std::string& title) //TODO: use struct for size, instead of using width and height
-{
-	width = this->width;	//1250
-	height = this->height;	// 700
-	title = "Snake";
-	return true;
-}
-
 void Game::Update(double dt)
 {
 	// dt means delta time.
