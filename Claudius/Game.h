@@ -22,10 +22,10 @@ public:
 	// float timer; <- can be used in delta time
 	// float updateInterval; <- check Game.h
 
-	int width; //TODO: initialize values, use const
-	int height; //TODO: initialize values
+	int width = 500;
+	int height = 500; 
 
-	Game(ResourceManager& resourceManager);
+	Game(ResourceManager& resourceManager, int width, int height);
 	~Game();
 	void Update(double dt);
 	void Render(RenderManager& rendererManager);

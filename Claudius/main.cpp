@@ -12,7 +12,6 @@
 #undef main
 
 // ResourceManager 
-
 struct ResourceImpl
 {
 	//TO DO: instead of raw pointer use unique/shared pointer to wrap them
@@ -90,7 +89,7 @@ int main()
 	RenderManager renderManager;
 	ResourceImpl resourceImpl(renderer.GetPointer());
 	ResourceManager resourceManager(resourceImpl);
-	Game game(resourceManager);
+	Game game(resourceManager, WINDOW_WIDTH, WINDOW_HEIGHT);
 
 	float dt = 1.0f / 60.0f; //TODO: magic numbers 60 name as FPS
 	while (running)
@@ -109,6 +108,8 @@ int main()
 		game.Update(dt);
 		game.Render(renderManager);
 
+		//TODO: Make DRAW() function in SDL_renderer header and put this logic into cpp file
+		//TODO: fix naming: SDL_Renderer not SDL_renderer
 		SDL_SetRenderDrawColor(renderer.GetPointer(),0,0,0,0); //TODO: use struct for the colors
 		SDL_RenderClear(renderer.GetPointer());
 		for (auto&& entry : renderManager.rectEntries)
