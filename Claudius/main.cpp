@@ -2,6 +2,7 @@
 #include "RenderManager.h"
 #include "ResourceManager.h"
 #include "Game.h"
+
 #include "Transform.h"
 #include "Image.h"
 #include "Window.h"
@@ -25,46 +26,6 @@ struct ResourceImpl
 		else
 			return nullptr;
 	}
-};
-
-bool ResourceManager::LoadImageFromFile(Image& image, const std::string &filePath) //TO DO: use filesystem::path instead of std::string
-{
-	auto it = impl.textures.begin();
-	unsigned int index = 0;
-	while (it != impl.textures.end()) //TO DO: std::find_if
-	{
-		if ((*it).first == filePath)
-		{
-			image.id = index;
-			return true;
-		}
-		it++;
-		index++; //TO DO: use lambda inside
-	}
-	SDL_Surface* surface = SDL_LoadBMP(filePath.c_str()); //TO DO: use struct SDL_Deleter for SDL_surface ptr
-	if (surface != nullptr)// TODO: if(surface == nullptr) {return ....}
-	{
-		SDL_Texture* texture = SDL_CreateTextureFromSurface(impl.renderer, surface);
-		if (texture != nullptr)
-		{
-			impl.textures.push_back(std::pair<std::string, SDL_Texture*>(filePath, texture));//TODO: structure binding
-			image.id = static_cast<unsigned int>(impl.textures.size() - 1);
-			image.width = surface->w;
-			image.height = surface->h;
-			return true;
-		}
-		else
-		{
-			const char* error = SDL_GetError(); //TODO: have throw function to call it here when the error exist?
-			return false;
-		}
-	}
-	else
-	{
-		const char* error = SDL_GetError();
-		return false;
-	}
-	return false;
 };
 
 // RenderManager

@@ -10,9 +10,7 @@ struct ResourceManager
 {
 	ResourceManager(ResourceImpl& impl) : impl(impl) {};
 	~ResourceManager() {};
-	
-	bool LoadImageFromFile(Image& image, const std::string &filePath);
-	bool LoadSoundFromFile(Sound& sound, const std::string &filePath); // TODO change the type of file path
+
 private:
 	ResourceImpl& impl;
 };
