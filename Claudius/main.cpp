@@ -28,24 +28,6 @@ struct ResourceImpl
 	}
 };
 
-// RenderManager
-//TODO: it would be nice to put in their own cpp files
-struct RenderImpl
-{
-	SDL_Renderer* renderer; //TODO: use RAII
-
-};
-
-void RenderManager::Render(const Rectangle& rect, const Color& color, const Transform& trans)
-{
-	rectEntries.push_back({ rect, color, trans });
-}
-
-void RenderManager::Clear()
-{
-	rectEntries.clear();
-}
-
 KeyCode TranslateKeyCode(SDL_Keycode code)
 {
 	switch (code)
