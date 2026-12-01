@@ -9,34 +9,54 @@ Game::Game()
 	apple.Initialize(10, 10); //TODO: magic numbers
 }
 
+void Game::SetKeyboardInput(const SDL_Event& event)
+{
+	if (event.type == SDL_KEYDOWN)
+	{
+		if (event.key.keysym.sym == SDLK_LEFT)
+		{
+			playerOne.currentKeyboardKey = SDLK_LEFT;
+		}
+		else if (event.key.keysym.sym == SDLK_RIGHT)
+		{
+			playerOne.currentKeyboardKey = SDLK_RIGHT;
+		}
+		else if (event.key.keysym.sym == SDLK_UP)
+		{
+			playerOne.currentKeyboardKey = SDLK_UP;
+		}
+		else if (event.key.keysym.sym == SDLK_DOWN)
+		{
+			playerOne.currentKeyboardKey = SDLK_DOWN;
+		}
+	}
+	else if (event.type == SDL_QUIT)
+	{
+		isRunning = false;
+	}
+}
+
+
 void Game::Run()
 {
-	bool running = true;
+	isRunning = true;
 
 	RenderManager renderManager;
 
 	float frames = 60.0f;
 	float dt = 1.0f / frames;
 
-	while (running)
+	while (isRunning)
 	{
 		SDL_Event event;
 		while (SDL_PollEvent(&event))
 		{
-			//switch (event.type)
-			//{//TODO: switch clarity
-			//case SDL_QUIT: running = false; break;
-			//case SDL_KEYDOWN: OnKeyDown(TranslateKeyCode(event.key.keysym.sym)); break;
-			//case SDL_KEYUP: OnKeyUp(TranslateKeyCode(event.key.keysym.sym)); break;
-			//}
+			SetKeyboardInput(event);
 		}
 
 		Update(dt);
 		Render(renderManager, renderer);
 	}
-
-	// Check that the renderer is destroyed before the window, and that both are destroyed before SDL shuts down
-
 }
 
 
@@ -61,24 +81,24 @@ void Game::Update(double dt)
 	//	}
 	//}
 
-	//// Player going out of X bounds. //TODO: use lambda
-	//if (playerOne.trans.GetX() > width || playerOne.trans.GetX() < 0)
-	//{
-	//	playerOne.ResetPlayer();
-	//}
+	// Player going out of X bounds. //TODO: use lambda
+	if (playerOne.GetBodyXPos(playerOne.snakeBody[0]) > WINDOW_WIDTH || playerOne.GetBodyXPos(playerOne.snakeBody[0]) < 0)
+	{
+		playerOne.ResetPlayer();
+	}
 
-	//// Player going out of Y bounds. //TODO: use lambda
-	//if (playerOne.trans.GetY() > height || playerOne.trans.GetY() < 0)
-	//{
-	//	playerOne.ResetPlayer();
-	//}
+	// Player going out of Y bounds. //TODO: use lambda
+	if (playerOne.GetBodyYPos(playerOne.snakeBody[0]) > WINDOW_HEIGHT || playerOne.GetBodyYPos(playerOne.snakeBody[0]) < 0)
+	{
+		playerOne.ResetPlayer();
+	}
 
-	//// Player collide on apple.
-	//if (playerOne.GetPosition() == apple.GetPosition())
-	//{
-	//	playerOne.player_score++;
-	//	apple.trans.SetPosition((rand() % 125) * 10, (rand() % 70) * 10); //TODO: remove magic numbers
-	//}
+	// Player collide on apple.
+	if (playerOne.GetBodyXPos(playerOne.snakeBody[0]) == apple.GetPosition().x && playerOne.GetBodyYPos(playerOne.snakeBody[0]) == apple.GetPosition().y)
+	{
+		playerOne.player_score++;
+		apple.trans.SetPosition((rand() % 125) * 10, (rand() % 70) * 10); //TODO: remove magic numbers
+	}
 }
 
 void Game::Render(RenderManager& renderManager, SDLrenderer& renderer) //use const ref if we don't change apples or player color mid-game
@@ -98,13 +118,4 @@ void Game::Render(RenderManager& renderManager, SDLrenderer& renderer) //use con
 
 	playerOne.Render(renderManager);
 	apple.Render(renderManager);
-}
-
-void Game::OnKeyDown(KeyCode key)
-{
-	playerOne.OnKeyDown(key);
-}
-
-void Game::OnKeyUp(KeyCode key)
-{
 }

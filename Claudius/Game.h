@@ -9,6 +9,7 @@
 #include "SDLsystem.hpp"
 #include "RenderManager.h"
 #include "Window.h"
+#include "SDL.h"
 
 class Game
 {
@@ -25,20 +26,15 @@ class Game
 
 	int frameRate = 1000 / 20;
 	SDL_Color backgroundColor{ 0, 0, 0, 0 };
+	bool isRunning = false;
+
+	void SetKeyboardInput(const SDL_Event& event);
 
 public:
-	//Teemu Code Begin.
-
-	//TO DO put renderer, window here
-
-	// float timer; <- can be used in delta time
-	// float updateInterval; <- check Game.h
-
+	
 	Game();
 	void Run();
 
 	void Update(double dt);
 	void Render(RenderManager& rendererManager, SDLrenderer& renderer);
-	void OnKeyDown(KeyCode key);
-	void OnKeyUp(KeyCode key);
 };

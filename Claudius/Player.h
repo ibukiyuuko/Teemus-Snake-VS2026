@@ -4,6 +4,7 @@
 #include "KeyCode.h"
 #include "SDL.h"
 #include <vector>
+#include <SDL_keycode.h>
 
 struct RenderManager;
 
@@ -17,17 +18,18 @@ struct Player
 		SDL_Rect body{ 0, 0, 0, 0 };
 	};
 
-	std::vector<PlayerParts> player{};
+	std::vector<PlayerParts> snakeBody{};
 
 	//Static == belongs to the class, not the object of the class.
 	static const int player_size = 1; //TO DO every time the player eats the apple, make std::vector bigger
 
-	void OnKeyDown(KeyCode key);
 	void Render(RenderManager& renderManager);				// A reference or pointer doesn't need to be #include, just a forward declare.
 	void Update(double dt);
 	void ResetPlayer();
 
 	void ChangePosition(SDL_Rect& rect, int x, int y);
+	int GetBodyXPos(const PlayerParts& bodyPart);
+	int GetBodyYPos(const PlayerParts& bodyPart);
 
 	int size = 10;
 	const int movement_speed = 10; //TODO: use static 
@@ -40,8 +42,11 @@ struct Player
 	bool moving_down = false;
 	bool new_snake = false;
 
-	int x_array_difference[player_size] = {};
-	int y_array_difference[player_size] = {};
+	std::vector<int> x_array_difference = {};
+	std::vector<int> y_array_difference = {};
 
 	int player_score = 0;
+
+	//KeyCode currentKeyboardKey = KeyCode::INVALID;
+	SDL_Keycode currentKeyboardKey = SDLK_0; //key invalid value
 };
