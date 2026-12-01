@@ -2,15 +2,12 @@
 #include <cmath>
 #include "RenderManager.h"
 
-Player::Player()
+Player::Player(SDL_Color color, SDL_Rect rect)
 {
-	SDL_Color color{ 255, 0, 0, 0 };
-	SDL_Rect body{ starting_x, starting_y, 10, 10 };
-
-	PlayerParts playerHead{ color, body };
+	PlayerParts playerHead{ color, rect };
 	snakeBody.push_back(playerHead);
 
-	previousBodyPosition.push_back(body);
+	previousBodyPosition.push_back(rect);
 }
 
 void Player::Grow()

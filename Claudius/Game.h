@@ -20,8 +20,8 @@ class Game
 
 	SDLrenderer renderer { window };
 
-	Player playerOne; //TODO: initialize values
-	Apple apple; //TODO: initialize values
+	Player playerOne{ { 255, 0, 0, 0 },{ 300, 300, 10, 10 } };
+	Apple apple{ { 0, 255, 0, 0 },{ 100, 200, 10, 10 } };
 
 	int frameRate = 1000 / 20;
 	SDL_Color backgroundColor{ 0, 0, 0, 0 };

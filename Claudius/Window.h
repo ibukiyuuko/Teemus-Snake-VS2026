@@ -12,7 +12,7 @@ class Window
 			window = SDL_CreateWindow(title.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 
 			if (window == nullptr) {
-				throw std::exception(SDL_GetError()); //TODO: catch error in main
+				throw std::exception(SDL_GetError());
 			}
 		}
 

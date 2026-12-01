@@ -6,9 +6,6 @@
 
 Game::Game()
 {
-	//TODO fix it
-	/*Player playerOne{};
-	Apple apple{};*/
 }
 
 void Game::SetKeyboardInput(const SDL_Event& event)

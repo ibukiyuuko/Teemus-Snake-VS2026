@@ -8,13 +8,16 @@ struct RenderManager;
 
 struct Player
 {
-	Player();
+	Player(SDL_Color color, SDL_Rect rect);
 
 	struct PlayerParts
 	{
 		SDL_Color color{ 0, 0, 0, 0 };
 		SDL_Rect bodyRect{ 0, 0, 0, 0 };
 	};
+
+	SDL_Color color{ 0, 0, 0, 0 };
+	SDL_Rect bodyRect{ 0, 0, 0, 0 };
 
 	std::vector<PlayerParts> snakeBody{}; //body means whole snake
 

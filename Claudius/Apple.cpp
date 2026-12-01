@@ -5,7 +5,7 @@
 #include "RenderManager.h"
 
 //Constructor.
-Apple::Apple()
+Apple::Apple(SDL_Color color, SDL_Rect rect) : color(color), rect(rect)
 {
 
 }

@@ -12,7 +12,7 @@ public:
 		renderer = SDL_CreateRenderer(window.GetPointer(), -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 
 		if (renderer == nullptr) {
-			throw std::exception(SDL_GetError()); //TODO: catch error in main
+			throw std::exception(SDL_GetError());
 		}
 	}
 
