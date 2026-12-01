@@ -90,7 +90,6 @@
   <ItemGroup>
     <ClCompile Include="Apple.cpp" />
     <ClCompile Include="Game.cpp" />
-    <ClCompile Include="Image.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Rectangle.cpp" />
@@ -105,7 +104,6 @@
     <ClInclude Include="SDLsystem.hpp" />
     <ClInclude Include="Window.h" />
     <ClInclude Include="Player.h" />
-    <ClInclude Include="Image.h" />
     <ClInclude Include="KeyCode.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Rectangle.h" />
