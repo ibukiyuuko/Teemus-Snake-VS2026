@@ -1,5 +1,5 @@
 #pragma once
-#include "SDL.h"
+#include "SDL_render.h"
 #include<stdexcept>
 #include "Window.h"
 

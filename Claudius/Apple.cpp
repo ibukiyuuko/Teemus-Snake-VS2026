@@ -1,6 +1,5 @@
 #pragma once
 
-#include <iostream>
 #include "Apple.h"
 #include "RenderManager.h"
 

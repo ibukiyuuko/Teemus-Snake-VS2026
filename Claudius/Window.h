@@ -1,5 +1,5 @@
 #pragma once
-#include "SDL.h"
+
 #include <stdexcept>
 #include <string>
 class Window

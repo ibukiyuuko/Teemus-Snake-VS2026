@@ -1,11 +1,8 @@
 #pragma once
 
 #include <vector>
-#include "SDL.h"
-
-struct Transform;
-struct Rectangle;
-struct Color;
+#include <SDL_pixels.h>
+#include <SDL_rect.h>
 
 struct RenderManager
 {

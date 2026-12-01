@@ -1,7 +1,5 @@
 #pragma once
 
-#include <string>
-#include <vector>
 #include "Apple.h"
 #include "Player.h"
 #include "SDLrenderer.hpp"

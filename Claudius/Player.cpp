@@ -4,10 +4,8 @@
 
 Player::Player(SDL_Color color, SDL_Rect rect)
 {
-	PlayerParts playerHead{ color, rect };
-	snakeBody.push_back(playerHead);
-
-	previousBodyPosition.push_back(rect);
+	SnakePart playerHead{ color, rect };
+	snake.push_back(playerHead);
 }
 
 void Player::Grow()
@@ -15,44 +13,44 @@ void Player::Grow()
 	SDL_Color color{ 255, 255, 0, 0 };
 	SDL_Rect body = previousBodyPosition.back();
 
-	PlayerParts newPart{ color, body };
-	snakeBody.push_back(newPart);
+	SnakePart newPart{ color, body };
+	snake.push_back(newPart);
 }
 
 void Player::MoveHead()
 {
 	if (currentKeyboardKey == SDLK_LEFT)
 	{
-		ChangePosition(snakeBody[0].bodyRect, -movement_speed, 0);
+		ChangePosition(snake[0].bodyRect, -movement_speed, 0);
 
 	}
 	else if (currentKeyboardKey == SDLK_RIGHT)
 	{
-		ChangePosition(snakeBody[0].bodyRect, movement_speed, 0);
+		ChangePosition(snake[0].bodyRect, movement_speed, 0);
 
 	}
 	else if (currentKeyboardKey == SDLK_UP)
 	{
-		ChangePosition(snakeBody[0].bodyRect, 0, -movement_speed);
+		ChangePosition(snake[0].bodyRect, 0, -movement_speed);
 	}
 	else if (currentKeyboardKey == SDLK_DOWN)
 	{
-		ChangePosition(snakeBody[0].bodyRect, 0, movement_speed);
+		ChangePosition(snake[0].bodyRect, 0, movement_speed);
 	}
 }
 
 void Player::MoveRestBody()
 {
-	for (int index = 1; index < snakeBody.size(); ++index)
+	for (int index = 1; index < snake.size(); ++index)
 	{
-		snakeBody[index].bodyRect.x = previousBodyPosition[index - 1].x;
-		snakeBody[index].bodyRect.y = previousBodyPosition[index - 1].y;
+		snake[index].bodyRect.x = previousBodyPosition[index - 1].x;
+		snake[index].bodyRect.y = previousBodyPosition[index - 1].y;
 	}
 }
 
 void Player::Render(RenderManager& renderManager)
 {
-	for (const auto& playerPart : snakeBody)
+	for (const auto& playerPart : snake)
 	{
 		renderManager.Render(playerPart.bodyRect, playerPart.color);
 	}
@@ -66,19 +64,19 @@ void Player::ChangePosition(SDL_Rect& rect, int x, int y)
 
 int Player::GetHeadXPos()
 {
-	return snakeBody[0].bodyRect.x;
+	return snake[0].bodyRect.x;
 }
 
 int Player::GetHeadYPos()
 {
-	return  snakeBody[0].bodyRect.y;
+	return  snake[0].bodyRect.y;
 }
 
 void Player::Update(double dt)
 {
 	previousBodyPosition.clear();
 
-	for (const auto& part : snakeBody)
+	for (const auto& part : snake)
 	{
 		previousBodyPosition.push_back(part.bodyRect);
 	}
@@ -92,10 +90,10 @@ void Player::ResetPlayer()
 	player_score = 0;
 	currentKeyboardKey = SDLK_0;
 
-	snakeBody[0].bodyRect.x = starting_x;
-	snakeBody[0].bodyRect.y = starting_y;
+	snake[0].bodyRect.x = starting_x;
+	snake[0].bodyRect.y = starting_y;
 
 	previousBodyPosition.clear();
 
-	snakeBody.erase(snakeBody.begin() + 1, snakeBody.end());
+	snake.erase(snake.begin() + 1, snake.end());
 }

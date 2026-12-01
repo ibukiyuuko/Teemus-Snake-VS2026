@@ -1,6 +1,6 @@
 #pragma once
-
-#include "SDL.h"
+#include <SDL_pixels.h>
+#include <SDL_rect.h>
 
 struct RenderManager;
 
@@ -16,6 +16,4 @@ struct Apple
 	int GetYPos();
 
 	void SetPosition(int x, int y);
-
-	bool new_apple = false;
 };

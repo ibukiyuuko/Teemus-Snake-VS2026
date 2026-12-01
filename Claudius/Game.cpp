@@ -1,7 +1,6 @@
 // 2019-12-05 Teemu Laiho
 
 #include "Game.h"
-#include "SDL.h"
 #include <algorithm>
 
 Game::Game()
@@ -64,10 +63,10 @@ void Game::Update(double dt)
 	playerOne.Update(dt);
 
 	//Player colliding on theirself.
-	auto head = playerOne.snakeBody[0].bodyRect;
-	auto result = std::find_if(playerOne.snakeBody.begin() + 1, playerOne.snakeBody.end(), [head](auto part) {return part.bodyRect.x == head.x && part.bodyRect.y == head.y;});
+	auto head = playerOne.snake[0].bodyRect;
+	auto result = std::find_if(playerOne.snake.begin() + 1, playerOne.snake.end(), [head](auto part) {return part.bodyRect.x == head.x && part.bodyRect.y == head.y;});
 
-	if (result != playerOne.snakeBody.end())
+	if (result != playerOne.snake.end())
 	{
 		playerOne.ResetPlayer();
 	}
