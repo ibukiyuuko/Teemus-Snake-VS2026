@@ -1,10 +1,7 @@
 ﻿#include "SDL.h"
 #include "RenderManager.h"
-
 #include "Game.h"
-
 #include "Transform.h"
-
 #include "Window.h"
 #include "SDLsystem.hpp"
 #include "SDLrenderer.hpp"
