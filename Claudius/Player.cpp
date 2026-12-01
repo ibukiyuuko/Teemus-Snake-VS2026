@@ -35,8 +35,6 @@ int Player::GetBodyYPos(const PlayerParts& bodyPart)
 	return  bodyPart.body.y;
 }
 
-
-
 void Player::Update(double dt)
 {
 	if (snakeBody.size() > 2)

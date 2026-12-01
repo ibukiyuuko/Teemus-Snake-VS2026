@@ -10,20 +10,25 @@ Apple::Apple()
 
 }
 
-void Apple::Initialize(unsigned int width, unsigned int height)
-{
-	//rect.SetBounds(0, 0, width, height);
-	trans.SetPosition(100, 200);
-}
-
-Vector2 Apple::GetPosition()
-{
-	return trans.GetPosition();
-}
-
 void Apple::Render(RenderManager& renderManager)
 {
 	renderManager.Render(rect, color);
+}
+
+int Apple::GetXPos()
+{
+	return rect.x;
+}
+
+int Apple::GetYPos()
+{
+	return rect.y;
+}
+
+void Apple::SetPosition(int x, int y)
+{
+	rect.x = x;
+	rect.y = y;
 }
 
 

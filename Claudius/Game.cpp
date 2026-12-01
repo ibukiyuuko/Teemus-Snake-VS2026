@@ -6,7 +6,7 @@
 Game::Game()
 {
 	Player playerOne{};
-	apple.Initialize(10, 10); //TODO: magic numbers
+	Apple apple{};
 }
 
 void Game::SetKeyboardInput(const SDL_Event& event)
@@ -89,10 +89,13 @@ void Game::Update(double dt)
 	}
 
 	// Player collide on apple.
-	if (playerOne.GetBodyXPos(playerOne.snakeBody[0]) == apple.GetPosition().x && playerOne.GetBodyYPos(playerOne.snakeBody[0]) == apple.GetPosition().y)
+	if (playerOne.GetBodyXPos(playerOne.snakeBody[0]) == apple.GetXPos() && playerOne.GetBodyYPos(playerOne.snakeBody[0]) == apple.GetYPos())
 	{
 		playerOne.player_score++;
-		apple.trans.SetPosition((rand() % 125) * 10, (rand() % 70) * 10); //TODO: remove magic numbers
+
+		int newX = (rand() % 125) * 10;
+		int newY = (rand() % 70) * 10;
+		apple.SetPosition(newX, newY);
 	}
 }
 
