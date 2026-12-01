@@ -5,14 +5,12 @@
 
 void Player::Initialize()
 {
-	color.SetColor(0,255,0,0);
 	rect.SetBounds(0, 0, size, size);
 	trans.SetPosition(starting_x, starting_y);
 	player_score = 0;
 
 	for (int i = 0; i < player_size; i++) //TODO: use for each, use constructor for player to be initialized
 	{
-		parts[i].color.SetColor(255, 0, 0, 0);
 		parts[i].rect.SetBounds(0, 0, size, size);
 		parts[i].trans.SetPosition(trans.GetX(), trans.GetY());
 	}

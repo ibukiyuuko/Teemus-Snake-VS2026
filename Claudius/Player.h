@@ -1,9 +1,9 @@
 #pragma once		// #pragma once == Compile this file once.
 
 #include "Transform.h"
-#include "Color.h"
 #include "Rectangle.h"
 #include "KeyCode.h"
+#include "SDL.h"
 
 struct RenderManager;
 
@@ -12,7 +12,7 @@ struct Player
 	struct PlayerPart
 	{
 		Transform trans;
-		Color color;
+		SDL_Color color{ 255, 0, 0, 0 };
 		Rectangle rect;
 	};
 
@@ -21,7 +21,7 @@ struct Player
 	PlayerPart parts[player_size];
 	
 	Transform trans;
-	Color color;
+	SDL_Color color{ 0,255,0,0 };
 	Rectangle rect;
 	void OnKeyDown(KeyCode key);
 	void Initialize();

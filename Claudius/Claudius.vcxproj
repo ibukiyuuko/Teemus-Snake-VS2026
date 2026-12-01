@@ -89,7 +89,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Apple.cpp" />
-    <ClCompile Include="Color.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="Image.cpp" />
     <ClCompile Include="main.cpp" />
@@ -106,7 +105,6 @@
     <ClInclude Include="SDLsystem.hpp" />
     <ClInclude Include="Window.h" />
     <ClInclude Include="Player.h" />
-    <ClInclude Include="Color.h" />
     <ClInclude Include="Image.h" />
     <ClInclude Include="KeyCode.h" />
     <ClInclude Include="Game.h" />
