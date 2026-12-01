@@ -6,15 +6,13 @@
 #include "Apple.h"
 #include "Player.h"
 
-struct RenderManager;
-struct ResourceManager;
 
 class Game
 {
 	Player playerOne; //TODO: initialize values
 	Apple apple; //TODO: initialize values
 
-	ResourceManager& m_resourceManager;
+
 
 public:
 	//Teemu Code Begin.
@@ -22,11 +20,11 @@ public:
 	// float timer; <- can be used in delta time
 	// float updateInterval; <- check Game.h
 
-	int width = 500;
+	int width = 500; //TODO: move Window and Renderer into Game, as members. And then simply ask the window what size it is, instead of saving a copy of the width and height here.
 	int height = 500; 
 
-	Game(ResourceManager& resourceManager, int width, int height);
-	~Game();
+	Game( int width, int height);
+	
 	void Update(double dt);
 	void Render(RenderManager& rendererManager);
 	void OnKeyDown(KeyCode key);

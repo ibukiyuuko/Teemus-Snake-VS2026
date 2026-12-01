@@ -4,16 +4,13 @@
 #include "RenderManager.h"
 #include <iostream>
 
-Game::Game(ResourceManager& resourceManager, int width, int height) : m_resourceManager(resourceManager), width(width), height(height)
+Game::Game(int width, int height) :  width(width), height(height)
 {
 	//Player test, moving two players to collide with each other.
 	playerOne.Initialize();
 	apple.Initialize(10, 10); //TODO: magic numbers
 }
 
-Game::~Game()
-{
-}
 
 void Game::Update(double dt)
 {

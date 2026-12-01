@@ -1,31 +1,17 @@
 ﻿#include "SDL.h"
 #include "RenderManager.h"
-#include "ResourceManager.h"
+
 #include "Game.h"
 
 #include "Transform.h"
-#include "Image.h"
+
 #include "Window.h"
 #include "SDLsystem.hpp"
 #include "SDLrenderer.hpp"
 
 #undef main
 
-// ResourceManager 
-struct ResourceImpl
-{
-	//TO DO: instead of raw pointer use unique/shared pointer to wrap them
-	ResourceImpl(SDL_Renderer* renderer) : renderer(renderer) {};
-	std::vector<std::pair<std::string, SDL_Texture*>> textures; //TO DO: use structure binding instead of std::pair
-	SDL_Renderer* renderer;
-	SDL_Texture* GetTexture(unsigned int id)
-	{
-		if (id < textures.size())
-			return textures[id].second;
-		else
-			return nullptr;
-	}
-};
+
 
 KeyCode TranslateKeyCode(SDL_Keycode code)
 {
@@ -76,41 +62,43 @@ int main()
 	const int WINDOW_WIDTH = 1250;
 	const int WINDOW_HEIGHT = 700;
 
-	Window window{"snake", WINDOW_WIDTH, WINDOW_HEIGHT };
+	Window window{ "snake", WINDOW_WIDTH, WINDOW_HEIGHT };
 	/*try {
 	}
 	catch (std::runtime_error(SDL_GetError())) {
 
 	}*/
 
-	auto renderer = SDLrenderer{window}; //TODO: fix variables names
+	auto renderer = SDLrenderer{ window };
 	bool running = true;
-	
-	RenderManager renderManager;
-	ResourceImpl resourceImpl(renderer.GetPointer());
-	ResourceManager resourceManager(resourceImpl);
-	Game game(resourceManager, WINDOW_WIDTH, WINDOW_HEIGHT);
 
-	float dt = 1.0f / 60.0f; //TODO: magic numbers 60 name as FPS
+	RenderManager renderManager;
+
+	Game game( WINDOW_WIDTH, WINDOW_HEIGHT);
+
+	float frames = 60.0f;
+	float dt = 1.0f / frames;
+	int frameRate = 1000 / 20;
+
+	Color black{ 0, 0, 0, 0 };
+
 	while (running)
 	{
-		SDL_Event e;
-		while (SDL_PollEvent(&e))
+		SDL_Event event;
+		while (SDL_PollEvent(&event))
 		{
-			switch (e.type)
+			switch (event.type)
 			{//TODO: switch clarity
 			case SDL_QUIT: running = false; break;
-			case SDL_KEYDOWN: game.OnKeyDown(TranslateKeyCode(e.key.keysym.sym)); break;
-			case SDL_KEYUP: game.OnKeyUp(TranslateKeyCode(e.key.keysym.sym)); break;
+			case SDL_KEYDOWN: game.OnKeyDown(TranslateKeyCode(event.key.keysym.sym)); break;
+			case SDL_KEYUP: game.OnKeyUp(TranslateKeyCode(event.key.keysym.sym)); break;
 			}
 		}
 
 		game.Update(dt);
 		game.Render(renderManager);
 
-		//TODO: Make DRAW() function in SDL_renderer header and put this logic into cpp file
-		//TODO: fix naming: SDL_Renderer not SDL_renderer
-		SDL_SetRenderDrawColor(renderer.GetPointer(),0,0,0,0); //TODO: use struct for the colors
+		SDL_SetRenderDrawColor(renderer.GetPointer(), black.r, black.g, black.b, black.a);
 		SDL_RenderClear(renderer.GetPointer());
 		for (auto&& entry : renderManager.rectEntries)
 		{
@@ -119,13 +107,12 @@ int main()
 						   static_cast<int>(entry.trans.position.y),
 						   entry.rect.w,
 						   entry.rect.h };
-			//SDL_RenderDrawRect(renderer, &rect);	// <- If you want to draw the "outline" of the rectangle.
-			SDL_RenderFillRect(renderer.GetPointer(), &rect);  // <- If you want to draw a "filled" rectangle. 
+			SDL_RenderFillRect(renderer.GetPointer(), &rect);
 		}
 		SDL_RenderPresent(renderer.GetPointer());
 		renderManager.Clear();
-		SDL_Delay(1000 / 20); //<- "Framerate". //TO DO: name magic numbers, don't use comment 'Framerate'
+		SDL_Delay(frameRate);
 	}
-	
+
 	return 0;
 }
