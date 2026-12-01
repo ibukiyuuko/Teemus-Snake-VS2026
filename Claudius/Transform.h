@@ -1,23 +1,23 @@
 #pragma once
 
-#include "Vector2.h"
+struct Vector2
+{
+	int x{};
+	int y{};
+
+	bool operator==(const Vector2& rhs) const;
+};
 
 struct Transform
 {
 	Transform();
 	Transform(const Transform& rhs);
-	Transform(float x, float y, float rotation);
 	
-	void SetPosition(const float x, const float y);
-	void ChangePosition(const float x, const float y);
-	void SetRotation(const float rotation);
-	void ChangeRotation(const float rotation);
-
+	Vector2 position{};
+	void SetPosition(const int x, const int y);
 	Vector2 GetPosition();
+	void ChangePosition(const int x, const int y);
+
 	float GetX();
 	float GetY();
-	float GetRotation();
-
-	Vector2 position; //TODO: initialize values
-	float rotation; //TODO: initialize values
 };

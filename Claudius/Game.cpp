@@ -49,7 +49,7 @@ void Game::Update(double dt)
 	if (playerOne.trans.GetPosition() == apple.trans.GetPosition())
 	{
 		playerOne.player_score++;
-		apple.trans.SetPosition((rand() % 125) * 10.0f, (rand() % 70) * 10.0f); //TODO: remove magic numbers
+		apple.trans.SetPosition((rand() % 125) * 10, (rand() % 70) * 10); //TODO: remove magic numbers
 	}
 }
 

@@ -1,37 +1,28 @@
 #include "Transform.h"
 
-Transform::Transform() : position(), rotation(0.0f)
+bool Vector2::operator==(const Vector2& rhs) const
+{
+	return (this->x == rhs.x && this->y == rhs.y);
+}
+
+Transform::Transform() : position()
 {
 }
 
-Transform::Transform(const Transform& rhs) : position(rhs.position), rotation(rhs.rotation)
+Transform::Transform(const Transform& rhs) : position(rhs.position)
 {
 }
 
-Transform::Transform(float x, float y, float rotation) : position(x,y), rotation(rotation)
-{
-}
-
-void Transform::SetPosition(const float x, const float y)
+void Transform::SetPosition(const int x, const int y)
 {
 	position.x = x;
 	position.y = y;
 }
 
-void Transform::ChangePosition(const float x, const float y)
+void Transform::ChangePosition(const int x, const int y)
 {
 	position.x += x;
 	position.y += y;
-}
-
-void Transform::SetRotation(const float rotation)
-{
-	this->rotation = rotation;
-}
-
-void Transform::ChangeRotation(const float rotation)
-{
-	this->rotation += rotation;
 }
 
 Vector2 Transform::GetPosition()
@@ -47,9 +38,4 @@ float Transform::GetX()
 float Transform::GetY()
 {
 	return position.y;
-}
-
-float Transform::GetRotation()
-{
-	return rotation;
 }
