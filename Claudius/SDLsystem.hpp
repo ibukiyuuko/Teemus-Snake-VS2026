@@ -4,12 +4,17 @@
 
 class SDLsystem {
 public:	
-	explicit SDLsystem(unsigned int flags){
-		auto result = SDL_Init(flags); //catch error
-		//TODO: check the result 
+	explicit SDLsystem(unsigned int flags)
+	{
+		auto result = SDL_Init(flags);
+
+		if (result == -1) {
+			throw std::runtime_error(SDL_GetError());
+		}
 	}
 
-	~SDLsystem() {
+	~SDLsystem()
+	{
 		SDL_Quit();
 	}
 
