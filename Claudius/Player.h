@@ -10,7 +10,7 @@ struct RenderManager;
 
 struct Player
 {
-	Player();//TO DO fix it to not have default constructor
+	Player();
 
 	struct PlayerParts
 	{
@@ -47,6 +47,5 @@ struct Player
 
 	int player_score = 0;
 
-	//KeyCode currentKeyboardKey = KeyCode::INVALID;
 	SDL_Keycode currentKeyboardKey = SDLK_0; //key invalid value
 };

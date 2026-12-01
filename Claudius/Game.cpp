@@ -72,7 +72,7 @@ void Game::Update(double dt)
 
 	playerOne.Update(dt);
 
-	// Player colliding on theirself.
+	//Player colliding on theirself.
 	//for (int i = 0; i < playerOne.player_score; i++) //TODO: use std::find and lambda to reset player
 	//{
 	//	if (playerOne.GetPosition() == playerOne.parts[i].trans.GetPosition())
@@ -81,14 +81,9 @@ void Game::Update(double dt)
 	//	}
 	//}
 
-	// Player going out of X bounds. //TODO: use lambda
-	if (playerOne.GetBodyXPos(playerOne.snakeBody[0]) > WINDOW_WIDTH || playerOne.GetBodyXPos(playerOne.snakeBody[0]) < 0)
-	{
-		playerOne.ResetPlayer();
-	}
-
-	// Player going out of Y bounds. //TODO: use lambda
-	if (playerOne.GetBodyYPos(playerOne.snakeBody[0]) > WINDOW_HEIGHT || playerOne.GetBodyYPos(playerOne.snakeBody[0]) < 0)
+	// Player going out of X or Y bounds.
+	if ((playerOne.GetBodyXPos(playerOne.snakeBody[0]) > WINDOW_WIDTH || playerOne.GetBodyXPos(playerOne.snakeBody[0]) < 0) || 
+		(playerOne.GetBodyYPos(playerOne.snakeBody[0]) > WINDOW_HEIGHT || playerOne.GetBodyYPos(playerOne.snakeBody[0]) < 0))
 	{
 		playerOne.ResetPlayer();
 	}

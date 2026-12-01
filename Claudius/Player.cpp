@@ -1,14 +1,11 @@
 #include "Player.h"
 #include <cmath>
 #include "RenderManager.h"
-#include <iostream>
-
-//parts[i].rect = { starting_x + size, starting_y + size, size, size };
 
 Player::Player()
 {
 	SDL_Color color{ 255, 0, 0, 0 };
-	SDL_Rect body{ 0, 0, 10, 10 };
+	SDL_Rect body{ starting_x, starting_y, 10, 10 };
 
 	PlayerParts playerHead{ color, body };
 	snakeBody.push_back(playerHead);
