@@ -75,8 +75,7 @@ int main()
 
 	float frames = 60.0f;
 	float dt = 1.0f / frames;
-	int frameRate = 1000 / 20;
-
+	
 	SDL_Color black{ 0, 0, 0, 0 };
 
 	while (running)
@@ -93,22 +92,7 @@ int main()
 		}
 
 		game.Update(dt);
-		game.Render(renderManager);
-
-		SDL_SetRenderDrawColor(renderer.GetPointer(),  black.r, black.g, black.b, black.a);
-		SDL_RenderClear(renderer.GetPointer());
-		for (auto&& entry : renderManager.rectEntries)
-		{
-			SDL_SetRenderDrawColor(renderer.GetPointer(), entry.color.r, entry.color.g, entry.color.b, entry.color.a);
-			SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
-						   static_cast<int>(entry.trans.position.y),
-						   entry.rect.w,
-						   entry.rect.h };
-			SDL_RenderFillRect(renderer.GetPointer(), &rect);
-		}
-		SDL_RenderPresent(renderer.GetPointer());
-		renderManager.Clear();
-		SDL_Delay(frameRate);
+		game.Render(renderManager, renderer);
 	}
 
 	return 0;

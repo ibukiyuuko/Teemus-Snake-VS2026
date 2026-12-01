@@ -53,8 +53,25 @@ void Game::Update(double dt)
 	}
 }
 
-void Game::Render(RenderManager& renderManager) //use const ref if we don't change apples or player color mid-game
+void Game::Render(RenderManager& renderManager, SDLrenderer& renderer) //use const ref if we don't change apples or player color mid-game
 {
+	SDL_SetRenderDrawColor(renderer.GetPointer(), backgroundColor.r, backgroundColor.g, backgroundColor.b, backgroundColor.a);
+	SDL_RenderClear(renderer.GetPointer());
+	for (auto&& entry : renderManager.rectEntries)
+	{
+		//TO DO: remove rectangle, use SLD_Rect
+		SDL_SetRenderDrawColor(renderer.GetPointer(), entry.color.r, entry.color.g, entry.color.b, entry.color.a);
+		SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
+					   static_cast<int>(entry.trans.position.y),
+					   entry.rect.w,
+					   entry.rect.h };
+		SDL_RenderFillRect(renderer.GetPointer(), &rect);
+	}
+	SDL_RenderPresent(renderer.GetPointer());
+	renderManager.Clear();
+	SDL_Delay(frameRate);
+
+
 	playerOne.Render(renderManager);
 	apple.Render(renderManager);
 }
