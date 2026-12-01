@@ -3,81 +3,83 @@
 #include "RenderManager.h"
 #include <iostream>
 
-void Player::Initialize()
-{
-	rect.SetBounds(0, 0, size, size);
-	trans.SetPosition(starting_x, starting_y);
-	player_score = 0;
+//parts[i].rect = { starting_x + size, starting_y + size, size, size };
 
-	for (int i = 0; i < player_size; i++) //TODO: use for each, use constructor for player to be initialized
-	{
-		parts[i].rect.SetBounds(0, 0, size, size);
-		parts[i].trans.SetPosition(trans.GetX(), trans.GetY());
-	}
+Player::Player()
+{
+	SDL_Color color{ 255, 0, 0, 0 };
+	SDL_Rect body{ 0, 0, 10, 10 };
+
+	PlayerParts playerHead{ color, body };
+	player.push_back(playerHead);
 }
 
 void Player::Render(RenderManager& renderManager)
 {
-	renderManager.Render(rect, color, trans);
-
-	for (int i = 0; i < player_score; i++)//TODO: change how to store parts and use ranged loop
+	for (const auto& playerPart : player)
 	{
-		renderManager.Render(parts[i].rect, parts[i].color, parts[i].trans);
+		renderManager.Render(playerPart.body, playerPart.color);
 	}
+}
+
+void Player::ChangePosition(SDL_Rect& rect, int x, int y)
+{
+	rect.x += x;
+	rect.y += y;
 }
 
 void Player::Update(double dt)
 {
-	//TODO: not use [0], use std::find
-	x_array_difference[0] = trans.GetX() - parts[0].trans.GetX();
-	y_array_difference[0] = trans.GetY() - parts[0].trans.GetY();
+	//x_array_difference[0] = snakeHead.x - parts[0].rect.x;
+	//y_array_difference[0] = snakeHead.y - parts[0].rect.y;
 
-	for (int i = 1; i < (player_size - 1); i++)//TODO use ranged loop
-	{
-			x_array_difference[i] = parts[i].trans.GetX() - parts[i + 1].trans.GetX(); //TODO:  make function?
-			y_array_difference[i] = parts[i].trans.GetY() - parts[i + 1].trans.GetY();
-	}
+	//for (int i = 1; i < (player_size - 1); i++)//TODO use ranged loop
+	//{
+	//	x_array_difference[i] = parts[i].rect.x - parts[i + 1].rect.x; //TO DO make function
+	//	y_array_difference[i] = parts[i].rect.y - parts[i + 1].rect.y;
+	//}
 
-	if (moving_left == true)
-	{
-		trans.ChangePosition(-movement_speed, 0);
-		parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
+	//if (moving_left == true)
+	//{
+	//	ChangePosition(snakeHead, -movement_speed, 0);
+	//	ChangePosition(parts[0], x_array_difference[0], y_array_difference[0]);
+	//	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
 
-		for (int i = 1; i < player_size; i++)
-		{
-			parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-		}
-	}
-	else if (moving_right == true)
-	{
-		trans.ChangePosition(movement_speed, 0);
-		parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
+	//	for (int i = 1; i < player_size; i++)
+	//	{
+	//		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
+	//	}
+	//}
+	//else if (moving_right == true)
+	//{
+	//	trans.ChangePosition(movement_speed, 0);
+	//	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
 
-		for (int i = 1; i < player_size; i++)
-		{
-			parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-		}
-	}
-	else if (moving_up == true)
-	{
-		trans.ChangePosition(0, -movement_speed);
-		parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
+	//	for (int i = 1; i < player_size; i++)
+	//	{
+	//		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
+	//	}
+	//}
+	//else if (moving_up == true)
+	//{
+	//	trans.ChangePosition(0, -movement_speed);
+	//	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
 
-		for (int i = 1; i < player_size; i++)
-		{
-			parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-		}
-	}
-	else if (moving_down == true)
-	{
-		trans.ChangePosition(0, movement_speed);
-		parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
+	//	for (int i = 1; i < player_size; i++)
+	//	{
+	//		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
+	//	}
+	//}
+	//else if (moving_down == true)
+	//{
+	//	trans.ChangePosition(0, movement_speed);
+	//	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
 
-		for (int i = 1; i < player_size; i++)
-		{
-			parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-		}
-	}
+	//	for (int i = 1; i < player_size; i++)
+	//	{
+	//		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
+	//	}
+	//}
 }
 
 void Player::OnKeyDown(KeyCode key)
@@ -120,5 +122,5 @@ void Player::ResetPlayer()
 	moving_up = false;
 	moving_down = false;
 
-	trans.SetPosition(starting_x, starting_y);
+	//trans.SetPosition(starting_x, starting_y);
 }

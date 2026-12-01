@@ -1,38 +1,38 @@
 #pragma once		// #pragma once == Compile this file once.
 
 #include "Transform.h"
-#include "Rectangle.h"
 #include "KeyCode.h"
 #include "SDL.h"
+#include <vector>
 
 struct RenderManager;
 
 struct Player
 {
-	struct PlayerPart
+	Player();//TO DO fix it to not have default constructor
+
+	struct PlayerParts
 	{
-		Transform trans;
-		SDL_Color color{ 255, 0, 0, 0 };
-		Rectangle rect;
+		SDL_Color color{ 0, 0, 0, 0 };
+		SDL_Rect body{ 0, 0, 0, 0 };
 	};
 
+	std::vector<PlayerParts> player{};
+
 	//Static == belongs to the class, not the object of the class.
-	static const int player_size = 50;
-	PlayerPart parts[player_size];
-	
-	Transform trans;
-	SDL_Color color{ 0,255,0,0 };
-	Rectangle rect;
+	static const int player_size = 1; //TO DO every time the player eats the apple, make std::vector bigger
+
 	void OnKeyDown(KeyCode key);
-	void Initialize();
 	void Render(RenderManager& renderManager);				// A reference or pointer doesn't need to be #include, just a forward declare.
 	void Update(double dt);
 	void ResetPlayer();
 
+	void ChangePosition(SDL_Rect& rect, int x, int y);
+
 	int size = 10;
-	const float movement_speed = 10.0f; //TODO: use static 
-	const float starting_x = 300.0f;
-	const float starting_y = 300.0f;
+	const int movement_speed = 10; //TODO: use static 
+	const int starting_x = 300;
+	const int starting_y = 300;
 
 	bool moving_right = false; //TODO: enum class or just read input directly
 	bool moving_left = false;
@@ -40,8 +40,8 @@ struct Player
 	bool moving_down = false;
 	bool new_snake = false;
 
-	float x_array_difference[player_size] = {};
-	float y_array_difference[player_size] = {};
+	int x_array_difference[player_size] = {};
+	int y_array_difference[player_size] = {};
 
 	int player_score = 0;
 };

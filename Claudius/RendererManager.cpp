@@ -1,9 +1,9 @@
 #include "RenderManager.h"
 #include "SDL.h"
 
-void RenderManager::Render(const Rectangle& rect, const SDL_Color& color, const Transform& trans)
+void RenderManager::Render(const SDL_Rect& rect, const SDL_Color& color)
 {
-	rectEntries.push_back({ rect, color, trans });
+	rectEntries.push_back({ rect, color});
 }
 
 void RenderManager::Clear()

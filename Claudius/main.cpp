@@ -54,7 +54,12 @@ KeyCode TranslateKeyCode(SDL_Keycode code)
 
 int main()
 {
-	SDLsystem sdlWindow{};
+	//1) fix the sdlsystem constructor
+	// 2) move all resource handles and game logic into game.hpp / game.xcpp
+	// 3) catch all exceptiopns that you're thworing
+	//call game.run()
+
+	SDLsystem sdl{ SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_TIMER }; //move into game object
 
 	const int WINDOW_WIDTH = 1250;
 	const int WINDOW_HEIGHT = 700;

@@ -3,9 +3,10 @@
 #include "SDL.h"
 
 class SDLsystem {
-public:
-	explicit SDLsystem(){
-		SDL_Init(SDL_INIT_EVERYTHING);
+public:	
+	explicit SDLsystem(unsigned int flags){
+		auto result = SDL_Init(flags); //catch error
+		//TODO: check the result 
 	}
 
 	~SDLsystem() {

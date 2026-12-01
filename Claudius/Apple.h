@@ -9,14 +9,15 @@ struct RenderManager; //<- Kinda like #include "RenderManager.h", not exactly. C
 
 struct Apple
 {
-
 	Apple();
 	void Render(RenderManager& renderManager);
 	void Initialize(unsigned int width, unsigned int height);
 
-	Rectangle rect; //TODO: initialize values
+	SDL_Rect rect; //TODO: initialize values
 	const SDL_Color color { 0, 255, 0, 0 };
 	Transform trans; //TODO: initialize values
 
 	bool new_apple = false; //TO DO use setter and getter and make this value private?
+
+	Vector2 GetPosition();
 };
