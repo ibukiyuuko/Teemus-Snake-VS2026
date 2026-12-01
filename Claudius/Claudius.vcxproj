@@ -100,10 +100,8 @@
     <ClInclude Include="SDLsystem.hpp" />
     <ClInclude Include="Window.h" />
     <ClInclude Include="Player.h" />
-    <ClInclude Include="KeyCode.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="RenderManager.h" />
-    <ClInclude Include="ResourceManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
