@@ -6,6 +6,7 @@
 #include "Apple.h"
 #include "Player.h"
 #include "SDLrenderer.hpp"
+#include "Window.h"
 
 class Game
 {
@@ -21,12 +22,8 @@ public:
 	// float timer; <- can be used in delta time
 	// float updateInterval; <- check Game.h
 
-	int width = 500; //TODO: move Window and Renderer into Game, as members. And then simply ask the window what size it is, instead of saving a copy of the width and height here.
-	int height = 500; 
-
-	
-
-	Game( int width, int height);
+	Game();
+	void Run();
 
 	void Update(double dt);
 	void Render(RenderManager& rendererManager, SDLrenderer& renderer);

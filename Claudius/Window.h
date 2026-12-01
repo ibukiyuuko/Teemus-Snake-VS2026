@@ -2,11 +2,12 @@
 #include "SDL.h"
 #include <stdexcept>
 #include <string>
-class Window {
+class Window
+{
 	SDL_Window* window = nullptr; 
 
 	public:
-		explicit Window(std::string title ,int width, int height) 
+		explicit Window(std::string title, int width, int height) 
 		{
 			window = SDL_CreateWindow(title.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 

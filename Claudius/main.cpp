@@ -1,14 +1,9 @@
-﻿#include "SDL.h"
-#include "RenderManager.h"
+﻿
 #include "Game.h"
-#include "Transform.h"
-#include "Window.h"
-#include "SDLsystem.hpp"
-#include "SDLrenderer.hpp"
+#include <print>
+#include <stdexcept>
 
 #undef main
-
-
 
 KeyCode TranslateKeyCode(SDL_Keycode code)
 {
@@ -54,49 +49,14 @@ KeyCode TranslateKeyCode(SDL_Keycode code)
 
 int main()
 {
-	// 2) move all resource handles and game logic into game.hpp / game.xcpp
-	// 3) catch all exceptiopns that you're thworing
-	//call game.run()
-
-	SDLsystem sdl{ SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_TIMER };
-
-	const int WINDOW_WIDTH = 1250;
-	const int WINDOW_HEIGHT = 700;
-
-	Window window{ "snake", WINDOW_WIDTH, WINDOW_HEIGHT };
-	/*try {
-	}
-	catch (std::runtime_error(SDL_GetError())) {
-
-	}*/
-
-	auto renderer = SDLrenderer{ window };
-	bool running = true;
-
-	RenderManager renderManager;
-
-	Game game( WINDOW_WIDTH, WINDOW_HEIGHT);
-
-	float frames = 60.0f;
-	float dt = 1.0f / frames;
-	
-	SDL_Color black{ 0, 0, 0, 0 };
-
-	while (running)
+	try
 	{
-		SDL_Event event;
-		while (SDL_PollEvent(&event))
-		{
-			switch (event.type)
-			{//TODO: switch clarity
-			case SDL_QUIT: running = false; break;
-			case SDL_KEYDOWN: game.OnKeyDown(TranslateKeyCode(event.key.keysym.sym)); break;
-			case SDL_KEYUP: game.OnKeyUp(TranslateKeyCode(event.key.keysym.sym)); break;
-			}
-		}
-
-		game.Update(dt);
-		game.Render(renderManager, renderer);
+		Game game;
+		game.Run();
+	}
+	catch (const std::runtime_error& e)
+	{
+		std::print("SDL error: {}", e.what());
 	}
 
 	return 0;
