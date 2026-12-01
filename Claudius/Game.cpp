@@ -5,8 +5,9 @@
 
 Game::Game()
 {
-	Player playerOne{};
-	Apple apple{};
+	//TODO fix it
+	/*Player playerOne{};
+	Apple apple{};*/
 }
 
 void Game::SetKeyboardInput(const SDL_Event& event)
@@ -92,6 +93,8 @@ void Game::Update(double dt)
 	if (playerOne.GetBodyXPos(playerOne.snakeBody[0]) == apple.GetXPos() && playerOne.GetBodyYPos(playerOne.snakeBody[0]) == apple.GetYPos())
 	{
 		playerOne.player_score++;
+
+		playerOne.Grow();
 
 		int newX = (rand() % 125) * 10;
 		int newY = (rand() % 70) * 10;

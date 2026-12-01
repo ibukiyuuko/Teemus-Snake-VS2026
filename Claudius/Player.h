@@ -13,14 +13,14 @@ struct Player
 	struct PlayerParts
 	{
 		SDL_Color color{ 0, 0, 0, 0 };
-		SDL_Rect body{ 0, 0, 0, 0 };
+		SDL_Rect bodyRect{ 0, 0, 0, 0 };
 	};
 
-	std::vector<PlayerParts> snakeBody{};
+	std::vector<PlayerParts> snakeBody{}; //body means whole snake
 
-	//Static == belongs to the class, not the object of the class.
-	static const int player_size = 1; //TO DO every time the player eats the apple, make std::vector bigger
-
+	void Grow();
+	void MoveHead();
+	void MoveRestBody();
 	void Render(RenderManager& renderManager);
 	void Update(double dt);
 	void ResetPlayer();
@@ -29,13 +29,11 @@ struct Player
 	int GetBodyXPos(const PlayerParts& bodyPart);
 	int GetBodyYPos(const PlayerParts& bodyPart);
 
-	int size = 10;
 	const int movement_speed = 10; //TODO: use static 
 	const int starting_x = 300;
 	const int starting_y = 300;
 
-	std::vector<int> x_array_difference = {};
-	std::vector<int> y_array_difference = {};
+	std::vector<SDL_Rect> previousBodyPosition = {};
 
 	int player_score = 0;
 

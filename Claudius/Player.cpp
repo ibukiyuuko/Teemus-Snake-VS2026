@@ -1,6 +1,7 @@
 #include "Player.h"
 #include <cmath>
 #include "RenderManager.h"
+#include <algorithm>
 
 Player::Player()
 {
@@ -9,13 +10,55 @@ Player::Player()
 
 	PlayerParts playerHead{ color, body };
 	snakeBody.push_back(playerHead);
+
+	previousBodyPosition.push_back(body);
+}
+
+void Player::Grow()
+{
+	SDL_Color color{ 255, 255, 0, 0 };
+	SDL_Rect body = previousBodyPosition.back();
+
+	PlayerParts newPart{ color, body };
+	snakeBody.push_back(newPart);
+}
+
+void Player::MoveHead()
+{
+	if (currentKeyboardKey == SDLK_LEFT)
+	{
+		ChangePosition(snakeBody[0].bodyRect, -movement_speed, 0);
+
+	}
+	else if (currentKeyboardKey == SDLK_RIGHT)
+	{
+		ChangePosition(snakeBody[0].bodyRect, movement_speed, 0);
+
+	}
+	else if (currentKeyboardKey == SDLK_UP)
+	{
+		ChangePosition(snakeBody[0].bodyRect, 0, -movement_speed);
+	}
+	else if (currentKeyboardKey == SDLK_DOWN)
+	{
+		ChangePosition(snakeBody[0].bodyRect, 0, movement_speed);
+	}
+}
+
+void Player::MoveRestBody()
+{
+	for (int index = 1; index < snakeBody.size(); ++index)
+	{
+		snakeBody[index].bodyRect.x = previousBodyPosition[index - 1].x;
+		snakeBody[index].bodyRect.y = previousBodyPosition[index - 1].y;
+	}
 }
 
 void Player::Render(RenderManager& renderManager)
 {
 	for (const auto& playerPart : snakeBody)
 	{
-		renderManager.Render(playerPart.body, playerPart.color);
+		renderManager.Render(playerPart.bodyRect, playerPart.color);
 	}
 }
 
@@ -27,101 +70,36 @@ void Player::ChangePosition(SDL_Rect& rect, int x, int y)
 
 int Player::GetBodyXPos(const PlayerParts& bodyPart)
 {
-	return bodyPart.body.x;
+	return bodyPart.bodyRect.x;
 }
 
 int Player::GetBodyYPos(const PlayerParts& bodyPart)
 {
-	return  bodyPart.body.y;
+	return  bodyPart.bodyRect.y;
 }
 
 void Player::Update(double dt)
 {
-	if (snakeBody.size() > 2)
+	previousBodyPosition.clear();
+
+	for (const auto& part : snakeBody)
 	{
-		x_array_difference[0] = GetBodyXPos(snakeBody[0]) - GetBodyXPos(snakeBody[1]);
-		y_array_difference[0] = GetBodyYPos(snakeBody[0]) - GetBodyYPos(snakeBody[1]);
-
-		for (int i = 1; i < (player_size - 1); i++)//TODO use ranged loop
-		{
-			x_array_difference[i] = GetBodyXPos(snakeBody[i]) - GetBodyXPos(snakeBody[i + 1]);
-			y_array_difference[i] = GetBodyYPos(snakeBody[i]) - GetBodyYPos(snakeBody[i + 1]);
-		}
-	}
-	
-	if (currentKeyboardKey == SDLK_LEFT)
-	{
-		ChangePosition(snakeBody[0].body, -movement_speed, 0);
-		//ChangePosition(player[1].body, x_array_difference[0], y_array_difference[0]);
-
-		/*for (int i = 1; i < player_size; i++)
-		{
-			ChangePosition(player[1].body, x_array_difference[i - 1], y_array_difference[i - 1]);
-		}*/
-	}
-	else if (currentKeyboardKey == SDLK_RIGHT)
-	{
-		ChangePosition(snakeBody[0].body, movement_speed, 0);
-	
-	//	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
-
-	//	for (int i = 1; i < player_size; i++)
-	//	{
-	//		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-	//	}
-	}
-	else if (currentKeyboardKey == SDLK_UP)
-	{
-		ChangePosition(snakeBody[0].body, 0, -movement_speed);
-
-	//	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
-
-	//	for (int i = 1; i < player_size; i++)
-	//	{
-	//		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-	//	}
-	}
-	else if (currentKeyboardKey == SDLK_DOWN)
-	{
-		ChangePosition(snakeBody[0].body, 0, movement_speed);
-
-	//	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
-
-	//	for (int i = 1; i < player_size; i++)
-	//	{
-	//		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-	//	}
+		previousBodyPosition.push_back(part.bodyRect);
 	}
 
-	if (currentKeyboardKey == SDLK_LEFT)
-	{
-		ChangePosition(snakeBody[0].body, -movement_speed, 0);
-		//ChangePosition(player[1].body, x_array_difference[0], y_array_difference[0]);
-
-		/*for (int i = 1; i < player_size; i++)
-		{
-			ChangePosition(player[1].body, x_array_difference[i - 1], y_array_difference[i - 1]);
-		}*/
-	}
-	else if (currentKeyboardKey == SDLK_RIGHT)
-	{
-		ChangePosition(snakeBody[0].body, movement_speed, 0);
-
-		//	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
-
-		//	for (int i = 1; i < player_size; i++)
-		//	{
-		//		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-		//	}
-	}
-
+	MoveHead();
+	MoveRestBody();
 }
 
 void Player::ResetPlayer()
 {
 	player_score = 0;
 	currentKeyboardKey = SDLK_0;
-	
-	snakeBody[0].body.x = starting_x;
-	snakeBody[0].body.y = starting_y;
+
+	snakeBody[0].bodyRect.x = starting_x;
+	snakeBody[0].bodyRect.y = starting_y;
+
+	previousBodyPosition.clear();
+
+	snakeBody.erase(snakeBody.begin() + 1, snakeBody.end());
 }
