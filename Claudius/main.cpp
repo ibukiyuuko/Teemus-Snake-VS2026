@@ -54,7 +54,7 @@ int main()
 		Game game;
 		game.Run();
 	}
-	catch (const std::runtime_error& e)
+	catch (const std::exception& e)
 	{
 		std::print("SDL error: {}", e.what());
 	}

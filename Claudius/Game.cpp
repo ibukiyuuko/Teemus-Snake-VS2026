@@ -1,10 +1,6 @@
 // 2019-12-05 Teemu Laiho
 
 #include "Game.h"
-#include "RenderManager.h"
-#include <iostream>
-#include "Window.h"
-#include "SDLsystem.hpp"
 #include "SDL.h"
 
 Game::Game()
@@ -15,22 +11,12 @@ Game::Game()
 
 void Game::Run()
 {
-	SDLsystem sdl{ SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_TIMER };
-
-	const int WINDOW_WIDTH = 1250;
-	const int WINDOW_HEIGHT = 700;
-
-	Window window{ "snake", WINDOW_WIDTH, WINDOW_HEIGHT };
-
-	auto renderer = SDLrenderer{ window };
 	bool running = true;
 
 	RenderManager renderManager;
 
 	float frames = 60.0f;
 	float dt = 1.0f / frames;
-
-	SDL_Color black{ 0, 0, 0, 0 };
 
 	while (running)
 	{
@@ -48,6 +34,9 @@ void Game::Run()
 		Update(dt);
 		Render(renderManager, renderer);
 	}
+
+	// Check that the renderer is destroyed before the window, and that both are destroyed before SDL shuts down
+
 }
 
 

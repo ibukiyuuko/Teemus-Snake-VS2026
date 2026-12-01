@@ -9,7 +9,7 @@ public:
 		auto result = SDL_Init(flags);
 
 		if (result < 0) {
-			throw std::runtime_error(SDL_GetError());
+			throw std::exception(SDL_GetError());
 		}
 	}
 
