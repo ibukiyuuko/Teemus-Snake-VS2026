@@ -2,6 +2,7 @@
 
 #include "Game.h"
 #include "SDL.h"
+#include <algorithm>
 
 Game::Game()
 {
@@ -63,34 +64,26 @@ void Game::Run()
 
 void Game::Update(double dt)
 {
-	// dt means delta time.
-	// timer += dt; <- check Game.h
-	// if (timer > updateInterval)
-	//{
-	// update snake movement
-	// timer = 0.0f; or timer -= updateInterval;
-	//}
-
 	playerOne.Update(dt);
 
 	//Player colliding on theirself.
-	//for (int i = 0; i < playerOne.player_score; i++) //TODO: use std::find and lambda to reset player
-	//{
-	//	if (playerOne.GetPosition() == playerOne.parts[i].trans.GetPosition())
-	//	{
-	//		playerOne.ResetPlayer();
-	//	}
-	//}
+	auto head = playerOne.snakeBody[0].bodyRect;
+	auto result = std::find_if(playerOne.snakeBody.begin() + 1, playerOne.snakeBody.end(), [head](auto part) {return part.bodyRect.x == head.x && part.bodyRect.y == head.y;});
+
+	if (result != playerOne.snakeBody.end())
+	{
+		playerOne.ResetPlayer();
+	}
 
 	// Player going out of X or Y bounds.
-	if ((playerOne.GetBodyXPos(playerOne.snakeBody[0]) > WINDOW_WIDTH || playerOne.GetBodyXPos(playerOne.snakeBody[0]) < 0) || 
-		(playerOne.GetBodyYPos(playerOne.snakeBody[0]) > WINDOW_HEIGHT || playerOne.GetBodyYPos(playerOne.snakeBody[0]) < 0))
+	if ((playerOne.GetHeadXPos() > WINDOW_WIDTH || playerOne.GetHeadXPos() < 0) || 
+		(playerOne.GetHeadYPos() > WINDOW_HEIGHT || playerOne.GetHeadYPos() < 0))
 	{
 		playerOne.ResetPlayer();
 	}
 
 	// Player collide on apple.
-	if (playerOne.GetBodyXPos(playerOne.snakeBody[0]) == apple.GetXPos() && playerOne.GetBodyYPos(playerOne.snakeBody[0]) == apple.GetYPos())
+	if (playerOne.GetHeadXPos() == apple.GetXPos() && playerOne.GetHeadYPos() == apple.GetYPos())
 	{
 		playerOne.player_score++;
 

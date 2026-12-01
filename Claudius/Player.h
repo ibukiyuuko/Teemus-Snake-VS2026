@@ -26,8 +26,8 @@ struct Player
 	void ResetPlayer();
 
 	void ChangePosition(SDL_Rect& rect, int x, int y);
-	int GetBodyXPos(const PlayerParts& bodyPart);
-	int GetBodyYPos(const PlayerParts& bodyPart);
+	int GetHeadXPos();
+	int GetHeadYPos();
 
 	const int movement_speed = 10; //TODO: use static 
 	const int starting_x = 300;

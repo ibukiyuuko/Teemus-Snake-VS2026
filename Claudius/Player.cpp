@@ -1,7 +1,6 @@
 #include "Player.h"
 #include <cmath>
 #include "RenderManager.h"
-#include <algorithm>
 
 Player::Player()
 {
@@ -68,14 +67,14 @@ void Player::ChangePosition(SDL_Rect& rect, int x, int y)
 	rect.y += y;
 }
 
-int Player::GetBodyXPos(const PlayerParts& bodyPart)
+int Player::GetHeadXPos()
 {
-	return bodyPart.bodyRect.x;
+	return snakeBody[0].bodyRect.x;
 }
 
-int Player::GetBodyYPos(const PlayerParts& bodyPart)
+int Player::GetHeadYPos()
 {
-	return  bodyPart.bodyRect.y;
+	return  snakeBody[0].bodyRect.y;
 }
 
 void Player::Update(double dt)

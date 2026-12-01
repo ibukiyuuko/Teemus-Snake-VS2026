@@ -1,6 +1,5 @@
 #pragma once
 
-#include "KeyCode.h"
 #include "SDL.h"
 
 struct RenderManager;
